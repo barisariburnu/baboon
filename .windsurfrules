@@ -1,0 +1,209 @@
+# Futbol Akademisi Yönetim Sistemi Entegrasyon Kuralları
+
+Bu doküman, Futbol Akademisi Yönetim Sistemi'nin mevcut SaaS uygulamasına entegrasyonu için takip edilmesi gereken kuralları ve yönergeleri içermektedir.
+
+## 1. Genel Entegrasyon Prensipleri
+
+### 1.1. Mevcut Mimari Korunmalıdır
+- Mevcut kod yapısı ve mimarisi değiştirilmeden yeni özellikler eklenmelidir.
+- Backend: Node.js/Express/TypeScript yapısı korunmalıdır.
+- Frontend: React/TypeScript, Vite, Tailwind CSS ve mevcut UI kütüphaneleri (Radix UI) kullanılmalıdır.
+
+### 1.2. Ortak Terminoloji Kullanılmalıdır
+- "Workspace" terimi yerine her yerde "Organization" kullanılmalıdır.
+- Workspace altındaki projeler, "Takım" (Team) olarak yeniden adlandırılmalıdır.
+- "Task" kavramı kullanılmamalıdır.
+
+### 1.3. Modüler Geliştirme Yapılmalıdır
+- Her yeni özellik, mevcut modüler yapıya uygun şekilde geliştirilmelidir.
+- Yeni modüller mevcut dosya yapısını takip etmelidir.
+
+## 2. Backend Entegrasyon Kuralları
+
+### 2.1. Model Yapısı
+- Mevcut MongoDB model yapısı genişletilmelidir:
+  - Yeni modeller: Organization, Team, Member, Subscription, Payment, Training, Attendance
+  - Mevcut User modeline yeni rol özellikleri eklenmelidir
+
+### 2.2. API Katmanı
+- Yeni API endpoint'leri RESTful prensiplere uygun olmalıdır.
+- Endpoint desenleri mevcut desenleri takip etmelidir: `/api/v1/{resource}`
+- Her yeni endpoint için doğru controller, service, middleware yapısı kurulmalıdır.
+
+```typescript
+// Örnek yeni controller yapısı
+export const TeamController = {
+  create: async (req: Request, res: Response) => {
+    // Controller logic
+  },
+  // ...diğer metodlar
+};
+```
+
+### 2.3. Yetkilendirme
+- Mevcut passport.js tabanlı kimlik doğrulama sistemi kullanılmalıdır.
+- Yeni rol tabanlı izin sistemi entegre edilmelidir:
+  - SUPERADMIN, OWNER, MANAGER, COACH, PLAYER, PARENT rolleri
+
+### 2.4. Validasyon
+- Tüm yeni route'lar için Zod validasyon şemaları oluşturulmalıdır.
+- Mevcut validasyon yapısı takip edilmelidir.
+
+## 3. Frontend Entegrasyon Kuralları
+
+### 3.1. Bileşen Yapısı
+- Yeni UI bileşenleri mevcut component yapısına uygun geliştirilmelidir.
+- Radix UI primitives ve mevcut UI kütüphaneleri kullanılmalıdır.
+- Tüm bileşenler tiplendirilmelidir.
+
+```typescript
+// Örnek bileşen yapısı
+interface TeamCardProps {
+  team: Team;
+  onEdit?: (team: Team) => void;
+  // ...diğer props
+}
+
+export const TeamCard: React.FC<TeamCardProps> = ({ team, onEdit }) => {
+  // Component logic
+};
+```
+
+### 3.2. Sayfa Yapısı
+- Yeni sayfalar `/src/page` altına modüler olarak eklenmelidir.
+- Mevcut sayfa yapısı ve düzeni takip edilmelidir.
+
+### 3.3. State Yönetimi
+- Zustand ve React Query kullanımı sürdürülmelidir.
+- Yeni zustand store'ları oluşturularak modüller arası state paylaşımı sağlanmalıdır.
+
+```typescript
+// Örnek zustand store
+export const useTeamStore = create<TeamState>((set) => ({
+  teams: [],
+  selectedTeam: null,
+  setTeams: (teams) => set({ teams }),
+  // ...diğer state ve actionlar
+}));
+```
+
+### 3.4. Form Yönetimi
+- React Hook Form kullanımı sürdürülmelidir.
+- Zod validasyon şemaları ile entegre edilmelidir.
+
+## 4. Veri Modeli Entegrasyon Kuralları
+
+### 4.1. Organizasyon (Organization)
+```typescript
+interface Organization {
+  _id: string;
+  name: string;
+  logo?: string;
+  address?: string;
+  contactInfo?: string;
+  subscription: Subscription;
+  createdBy: User['_id'];
+  members: Member[];
+  teams: Team[];
+  settings: OrganizationSettings;
+  createdAt: Date;
+  updatedAt: Date;
+}
+```
+
+### 4.2. Takım (Team)
+```typescript
+interface Team {
+  _id: string;
+  name: string;
+  category: string; // Yaş grubu, cinsiyet vb.
+  organization: Organization['_id'];
+  coaches: User['_id'][]; // COACH rolündeki kullanıcılar
+  players: User['_id'][]; // PLAYER rolündeki kullanıcılar
+  createdAt: Date;
+  updatedAt: Date;
+}
+```
+
+### 4.3. Abonelik (Subscription)
+```typescript
+interface Subscription {
+  _id: string;
+  organization: Organization['_id'];
+  package: 'bronze' | 'silver' | 'gold';
+  features: string[];
+  teamLimit: number;
+  playerLimit: number;
+  startDate: Date;
+  endDate: Date;
+  isActive: boolean;
+  autoRenew: boolean;
+  createdAt: Date;
+  updatedAt: Date;
+}
+```
+
+### 4.4. Antrenman (Training)
+```typescript
+interface Training {
+  _id: string;
+  team: Team['_id'];
+  title: string;
+  description?: string;
+  startDate: Date;
+  endDate: Date;
+  location?: string;
+  trainingType: string;
+  notes?: string;
+  equipment?: string[];
+  createdBy: User['_id'];
+  createdAt: Date;
+  updatedAt: Date;
+}
+```
+
+### 4.5. Katılım (Attendance)
+```typescript
+interface Attendance {
+  _id: string;
+  training: Training['_id'];
+  player: User['_id'];
+  isPresent: boolean;
+  reason?: string; // Katılmama nedeni
+  performance?: number; // 1-10 arası performans değerlendirmesi
+  notes?: string;
+  recordedBy: User['_id'];
+  createdAt: Date;
+  updatedAt: Date;
+}
+```
+
+## 5. Geliştirme ve Entegrasyon Aşamaları
+
+### 5.1. Aşama 1: Veri Modeli Oluşturma
+- Yeni modellerin eklenmesi
+- İlişkilerin kurulması
+
+### 5.2. Aşama 2: Backend API'larının Geliştirilmesi
+- CRUD operasyonları için yeni endpoint'lerin eklenmesi
+- Yetkilendirme ve validasyon katmanlarının entegrasyonu
+
+### 5.3. Aşama 3: Frontend Bileşenlerinin Geliştirilmesi
+- Organizasyon ve takım yönetimi UI'larının oluşturulması
+- Antrenman planlama ve katılım takibi UI'larının oluşturulması
+
+### 5.4. Aşama 4: Paket ve Ödeme Entegrasyonu
+- Stripe entegrasyonunun yapılması
+- Abonelik yönetimi sisteminin entegrasyonu
+
+### 5.5. Aşama 5: Test ve Optimizasyon
+- Yeni özelliklerin test edilmesi
+- Performans optimizasyonu
+
+## 6. Güvenlik ve Veri Gizliliği Kuralları
+
+- Multi-tenant yapıda organizasyonlar arası veri izolasyonu sağlanmalıdır
+- Rol tabanlı erişim kontrolü her endpoint için uygulanmalıdır
+- Hassas verilerin (ödeme bilgileri, kişisel bilgiler) şifrelenmesi sağlanmalıdır
+
+Bu entegrasyon kuralları dokümanı, geliştirme ekibinin tutarlı bir şekilde çalışmasını ve mevcut kod tabanının bütünlüğünün korunmasını sağlamak amacıyla hazırlanmıştır.

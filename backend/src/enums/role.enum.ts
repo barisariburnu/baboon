@@ -1,0 +1,51 @@
+export const Roles = {
+  SUPERADMIN: "SUPERADMIN",
+  OWNER: "OWNER",
+  MANAGER: "MANAGER",
+  COACH: "COACH",
+  PLAYER: "PLAYER",
+  PARENT: "PARENT",
+} as const;
+
+export type RoleType = keyof typeof Roles;
+
+export const Permissions = {
+  // Organization izinleri
+  CREATE_ORGANIZATION: "CREATE_ORGANIZATION",
+  DELETE_ORGANIZATION: "DELETE_ORGANIZATION",
+  EDIT_ORGANIZATION: "EDIT_ORGANIZATION",
+  MANAGE_ORGANIZATION_SETTINGS: "MANAGE_ORGANIZATION_SETTINGS",
+
+  // Üye yönetimi izinleri
+  ADD_MEMBER: "ADD_MEMBER",
+  CHANGE_MEMBER_ROLE: "CHANGE_MEMBER_ROLE",
+  REMOVE_MEMBER: "REMOVE_MEMBER",
+
+  // Takım yönetimi izinleri
+  CREATE_TEAM: "CREATE_TEAM",
+  EDIT_TEAM: "EDIT_TEAM",
+  DELETE_TEAM: "DELETE_TEAM",
+
+  // Antrenman yönetimi izinleri
+  CREATE_TRAINING: "CREATE_TRAINING",
+  EDIT_TRAINING: "EDIT_TRAINING",
+  DELETE_TRAINING: "DELETE_TRAINING",
+
+  // Katılım takibi izinleri
+  RECORD_ATTENDANCE: "RECORD_ATTENDANCE",
+  MANAGE_ATTENDANCE: "MANAGE_ATTENDANCE",
+  VIEW_ATTENDANCE: "VIEW_ATTENDANCE",
+
+  // Oyuncu yönetimi izinleri
+  MANAGE_PLAYERS: "MANAGE_PLAYERS",
+  VIEW_PLAYER_PROFILE: "VIEW_PLAYER_PROFILE",
+
+  // Abonelik ve ödeme izinleri
+  MANAGE_SUBSCRIPTION: "MANAGE_SUBSCRIPTION",
+  VIEW_PAYMENTS: "VIEW_PAYMENTS",
+
+  // Genel izinler
+  VIEW_ONLY: "VIEW_ONLY",
+} as const;
+
+export type PermissionType = keyof typeof Permissions;

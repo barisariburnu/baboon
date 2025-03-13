@@ -1,0 +1,987 @@
+{
+	"info": {
+		"_postman_id": "2b586df6-b005-4b71-8b3f-30108817a3b8",
+		"name": "Futbol Akademisi Yönetim Sistemi",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "105380"
+	},
+	"item": [
+		{
+			"name": "Auth",
+			"item": [
+				{
+					"name": "Register",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"name\": \"John\",\r\n    \"email\": \"john@gmail.com\",\r\n    \"password\": \"john.16\"\r\n\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{BASE_URL}}/auth/register",
+							"host": [
+								"{{BASE_URL}}"
+							],
+							"path": [
+								"auth",
+								"register"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Login",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"email\": \"john@gmail.com\",\r\n    \"password\": \"john.16\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{BASE_URL}}/auth/login",
+							"host": [
+								"{{BASE_URL}}"
+							],
+							"path": [
+								"auth",
+								"login"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Logout",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{BASE_URL}}/auth/logout",
+							"host": [
+								"{{BASE_URL}}"
+							],
+							"path": [
+								"auth",
+								"logout"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Organization",
+			"item": [
+				{
+					"name": "Create Organization",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"name\": \"My Organization\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{BASE_URL}}/organization",
+							"host": [
+								"{{BASE_URL}}"
+							],
+							"path": [
+								"organization"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get All Organizations",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{BASE_URL}}/organization",
+							"host": [
+								"{{BASE_URL}}"
+							],
+							"path": [
+								"organization"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Organization By Id",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{BASE_URL}}/organization/:id",
+							"host": [
+								"{{BASE_URL}}"
+							],
+							"path": [
+								"organization",
+								":id"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "1"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update Organization",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"name\": \"Updated Organization\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{BASE_URL}}/organization/:id",
+							"host": [
+								"{{BASE_URL}}"
+							],
+							"path": [
+								"organization",
+								":id"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "1"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Organization",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{BASE_URL}}/organization/:id",
+							"host": [
+								"{{BASE_URL}}"
+							],
+							"path": [
+								"organization",
+								":id"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "1"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Team",
+			"item": [
+				{
+					"name": "Create Team",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"name\": \"U-15 Takımı\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{BASE_URL}}/organization/:organizationId/team",
+							"host": [
+								"{{BASE_URL}}"
+							],
+							"path": [
+								"organization",
+								":organizationId",
+								"team"
+							],
+							"variable": [
+								{
+									"key": "organizationId",
+									"value": "1"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get All Teams",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{BASE_URL}}/organization/:organizationId/team",
+							"host": [
+								"{{BASE_URL}}"
+							],
+							"path": [
+								"organization",
+								":organizationId",
+								"team"
+							],
+							"variable": [
+								{
+									"key": "organizationId",
+									"value": "1"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Team By Id",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{BASE_URL}}/organization/:organizationId/team/:id",
+							"host": [
+								"{{BASE_URL}}"
+							],
+							"path": [
+								"organization",
+								":organizationId",
+								"team",
+								":id"
+							],
+							"variable": [
+								{
+									"key": "organizationId",
+									"value": "1"
+								},
+								{
+									"key": "id",
+									"value": "1"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Team Analytics",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{BASE_URL}}/organization/:organizationId/team/:id/analytics",
+							"host": [
+								"{{BASE_URL}}"
+							],
+							"path": [
+								"organization",
+								":organizationId",
+								"team",
+								":id",
+								"analytics"
+							],
+							"variable": [
+								{
+									"key": "organizationId",
+									"value": "1"
+								},
+								{
+									"key": "id",
+									"value": "1"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update Team",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"name\": \"Updated Team\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{BASE_URL}}/organization/:organizationId/team/:id",
+							"host": [
+								"{{BASE_URL}}"
+							],
+							"path": [
+								"organization",
+								":organizationId",
+								"team",
+								":id"
+							],
+							"variable": [
+								{
+									"key": "organizationId",
+									"value": "1"
+								},
+								{
+									"key": "id",
+									"value": "1"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Team",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{BASE_URL}}/organization/:organizationId/team/:id",
+							"host": [
+								"{{BASE_URL}}"
+							],
+							"path": [
+								"organization",
+								":organizationId",
+								"team",
+								":id"
+							],
+							"variable": [
+								{
+									"key": "organizationId",
+									"value": "1"
+								},
+								{
+									"key": "id",
+									"value": "1"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Training",
+			"item": [
+				{
+					"name": "Create Training",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"title\": \"Teknik Antrenman\",\r\n    \"description\": \"Pas ve şut çalışması\",\r\n    \"startDate\": \"2025-03-15T10:00:00Z\",\r\n    \"endDate\": \"2025-03-15T12:00:00Z\",\r\n    \"location\": \"Ana Saha\",\r\n    \"trainingType\": \"technical\",\r\n    \"notes\": \"Herkes forma ve krampon getirsin\",\r\n    \"equipment\": [\"top\", \"koni\", \"yelek\"]\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{BASE_URL}}/organization/:organizationId/team/:teamId/training",
+							"host": [
+								"{{BASE_URL}}"
+							],
+							"path": [
+								"organization",
+								":organizationId",
+								"team",
+								":teamId",
+								"training"
+							],
+							"variable": [
+								{
+									"key": "organizationId",
+									"value": "1"
+								},
+								{
+									"key": "teamId",
+									"value": "1"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get All Trainings",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{BASE_URL}}/organization/:organizationId/team/:teamId/training",
+							"host": [
+								"{{BASE_URL}}"
+							],
+							"path": [
+								"organization",
+								":organizationId",
+								"team",
+								":teamId",
+								"training"
+							],
+							"variable": [
+								{
+									"key": "organizationId",
+									"value": "1"
+								},
+								{
+									"key": "teamId",
+									"value": "1"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Training By Id",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{BASE_URL}}/organization/:organizationId/team/:teamId/training/:id",
+							"host": [
+								"{{BASE_URL}}"
+							],
+							"path": [
+								"organization",
+								":organizationId",
+								"team",
+								":teamId",
+								"training",
+								":id"
+							],
+							"variable": [
+								{
+									"key": "organizationId",
+									"value": "1"
+								},
+								{
+									"key": "teamId",
+									"value": "1"
+								},
+								{
+									"key": "id",
+									"value": "1"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Upcoming Trainings",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{BASE_URL}}/organization/:organizationId/team/:teamId/training/upcoming",
+							"host": [
+								"{{BASE_URL}}"
+							],
+							"path": [
+								"organization",
+								":organizationId",
+								"team",
+								":teamId",
+								"training",
+								"upcoming"
+							],
+							"variable": [
+								{
+									"key": "organizationId",
+									"value": "1"
+								},
+								{
+									"key": "teamId",
+									"value": "1"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update Training",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"title\": \"Güncellenen Antrenman\",\r\n    \"description\": \"Güncellenen açıklama\",\r\n    \"startDate\": \"2025-03-15T11:00:00Z\",\r\n    \"endDate\": \"2025-03-15T13:00:00Z\",\r\n    \"location\": \"Yan Saha\",\r\n    \"trainingType\": \"tactical\",\r\n    \"notes\": \"Güncellenen notlar\",\r\n    \"equipment\": [\"top\", \"koni\"]\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{BASE_URL}}/organization/:organizationId/team/:teamId/training/:id",
+							"host": [
+								"{{BASE_URL}}"
+							],
+							"path": [
+								"organization",
+								":organizationId",
+								"team",
+								":teamId",
+								"training",
+								":id"
+							],
+							"variable": [
+								{
+									"key": "organizationId",
+									"value": "1"
+								},
+								{
+									"key": "teamId",
+									"value": "1"
+								},
+								{
+									"key": "id",
+									"value": "1"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Training",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{BASE_URL}}/organization/:organizationId/team/:teamId/training/:id",
+							"host": [
+								"{{BASE_URL}}"
+							],
+							"path": [
+								"organization",
+								":organizationId",
+								"team",
+								":teamId",
+								"training",
+								":id"
+							],
+							"variable": [
+								{
+									"key": "organizationId",
+									"value": "1"
+								},
+								{
+									"key": "teamId",
+									"value": "1"
+								},
+								{
+									"key": "id",
+									"value": "1"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Team Members For Training",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{BASE_URL}}/organization/:organizationId/team/:teamId/training/:id/members",
+							"host": [
+								"{{BASE_URL}}"
+							],
+							"path": [
+								"organization",
+								":organizationId",
+								"team",
+								":teamId",
+								"training",
+								":id",
+								"members"
+							],
+							"variable": [
+								{
+									"key": "organizationId",
+									"value": "1"
+								},
+								{
+									"key": "teamId",
+									"value": "1"
+								},
+								{
+									"key": "id",
+									"value": "1"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Attendance",
+			"item": [
+				{
+					"name": "Create Attendance",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"player\": \"player_id\",\r\n    \"isPresent\": true,\r\n    \"performance\": 8,\r\n    \"notes\": \"İyi performans gösterdi\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{BASE_URL}}/organization/:organizationId/team/:teamId/training/:trainingId/attendance",
+							"host": [
+								"{{BASE_URL}}"
+							],
+							"path": [
+								"organization",
+								":organizationId",
+								"team",
+								":teamId",
+								"training",
+								":trainingId",
+								"attendance"
+							],
+							"variable": [
+								{
+									"key": "organizationId",
+									"value": "1"
+								},
+								{
+									"key": "teamId",
+									"value": "1"
+								},
+								{
+									"key": "trainingId",
+									"value": "1"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Attendance For Training",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{BASE_URL}}/organization/:organizationId/team/:teamId/training/:trainingId/attendance",
+							"host": [
+								"{{BASE_URL}}"
+							],
+							"path": [
+								"organization",
+								":organizationId",
+								"team",
+								":teamId",
+								"training",
+								":trainingId",
+								"attendance"
+							],
+							"variable": [
+								{
+									"key": "organizationId",
+									"value": "1"
+								},
+								{
+									"key": "teamId",
+									"value": "1"
+								},
+								{
+									"key": "trainingId",
+									"value": "1"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Attendance Stats For Team",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{BASE_URL}}/organization/:organizationId/team/:teamId/training/:trainingId/attendance/stats?startDate=2025-01-01&endDate=2025-12-31",
+							"host": [
+								"{{BASE_URL}}"
+							],
+							"path": [
+								"organization",
+								":organizationId",
+								"team",
+								":teamId",
+								"training",
+								":trainingId",
+								"attendance",
+								"stats"
+							],
+							"query": [
+								{
+									"key": "startDate",
+									"value": "2025-01-01"
+								},
+								{
+									"key": "endDate",
+									"value": "2025-12-31"
+								}
+							],
+							"variable": [
+								{
+									"key": "organizationId",
+									"value": "1"
+								},
+								{
+									"key": "teamId",
+									"value": "1"
+								},
+								{
+									"key": "trainingId",
+									"value": "1"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Player Attendance History",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{BASE_URL}}/organization/:organizationId/team/:teamId/training/:trainingId/attendance/player/:playerId?startDate=2025-01-01&endDate=2025-12-31",
+							"host": [
+								"{{BASE_URL}}"
+							],
+							"path": [
+								"organization",
+								":organizationId",
+								"team",
+								":teamId",
+								"training",
+								":trainingId",
+								"attendance",
+								"player",
+								":playerId"
+							],
+							"query": [
+								{
+									"key": "startDate",
+									"value": "2025-01-01"
+								},
+								{
+									"key": "endDate",
+									"value": "2025-12-31"
+								}
+							],
+							"variable": [
+								{
+									"key": "organizationId",
+									"value": "1"
+								},
+								{
+									"key": "teamId",
+									"value": "1"
+								},
+								{
+									"key": "trainingId",
+									"value": "1"
+								},
+								{
+									"key": "playerId",
+									"value": "player_id"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update Attendance",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"isPresent\": false,\r\n    \"reason\": \"Sakatlık\",\r\n    \"notes\": \"Doktor raporu var\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{BASE_URL}}/organization/:organizationId/team/:teamId/training/:trainingId/attendance/:id",
+							"host": [
+								"{{BASE_URL}}"
+							],
+							"path": [
+								"organization",
+								":organizationId",
+								"team",
+								":teamId",
+								"training",
+								":trainingId",
+								"attendance",
+								":id"
+							],
+							"variable": [
+								{
+									"key": "organizationId",
+									"value": "1"
+								},
+								{
+									"key": "teamId",
+									"value": "1"
+								},
+								{
+									"key": "trainingId",
+									"value": "1"
+								},
+								{
+									"key": "id",
+									"value": "1"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Attendance",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{BASE_URL}}/organization/:organizationId/team/:teamId/training/:trainingId/attendance/:id",
+							"host": [
+								"{{BASE_URL}}"
+							],
+							"path": [
+								"organization",
+								":organizationId",
+								"team",
+								":teamId",
+								"training",
+								":trainingId",
+								"attendance",
+								":id"
+							],
+							"variable": [
+								{
+									"key": "organizationId",
+									"value": "1"
+								},
+								{
+									"key": "teamId",
+									"value": "1"
+								},
+								{
+									"key": "trainingId",
+									"value": "1"
+								},
+								{
+									"key": "id",
+									"value": "1"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "BASE_URL",
+			"value": "http://localhost:3000/api/v1",
+			"type": "string"
+		}
+	]
+}

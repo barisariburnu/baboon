@@ -1,0 +1,86 @@
+import { Roles, Permissions, PermissionType, RoleType } from "../enums/role.enum";
+
+export const RolePermissions: Record<RoleType, Array<PermissionType>> = {
+    SUPERADMIN: [
+        // Tüm izinlere sahip
+        Permissions.CREATE_ORGANIZATION,
+        Permissions.EDIT_ORGANIZATION,
+        Permissions.DELETE_ORGANIZATION,
+        Permissions.MANAGE_ORGANIZATION_SETTINGS,
+        Permissions.ADD_MEMBER,
+        Permissions.CHANGE_MEMBER_ROLE,
+        Permissions.REMOVE_MEMBER,
+        Permissions.CREATE_TEAM,
+        Permissions.EDIT_TEAM,
+        Permissions.DELETE_TEAM,
+        Permissions.CREATE_TRAINING,
+        Permissions.EDIT_TRAINING,
+        Permissions.DELETE_TRAINING,
+        Permissions.RECORD_ATTENDANCE,
+        Permissions.VIEW_ATTENDANCE,
+        Permissions.MANAGE_PLAYERS,
+        Permissions.VIEW_PLAYER_PROFILE,
+        Permissions.MANAGE_SUBSCRIPTION,
+        Permissions.VIEW_PAYMENTS,
+        Permissions.VIEW_ONLY,
+    ],
+    OWNER: [
+        // Organizasyon sahibi izinleri
+        Permissions.EDIT_ORGANIZATION,
+        Permissions.DELETE_ORGANIZATION,
+        Permissions.MANAGE_ORGANIZATION_SETTINGS,
+        Permissions.ADD_MEMBER,
+        Permissions.CHANGE_MEMBER_ROLE,
+        Permissions.REMOVE_MEMBER,
+        Permissions.CREATE_TEAM,
+        Permissions.EDIT_TEAM,
+        Permissions.DELETE_TEAM,
+        Permissions.CREATE_TRAINING,
+        Permissions.EDIT_TRAINING,
+        Permissions.DELETE_TRAINING,
+        Permissions.RECORD_ATTENDANCE,
+        Permissions.VIEW_ATTENDANCE,
+        Permissions.MANAGE_PLAYERS,
+        Permissions.VIEW_PLAYER_PROFILE,
+        Permissions.MANAGE_SUBSCRIPTION,
+        Permissions.VIEW_PAYMENTS,
+        Permissions.VIEW_ONLY,
+    ],
+    MANAGER: [
+        // Yönetici izinleri
+        Permissions.MANAGE_ORGANIZATION_SETTINGS,
+        Permissions.ADD_MEMBER,
+        Permissions.REMOVE_MEMBER,
+        Permissions.CREATE_TEAM,
+        Permissions.EDIT_TEAM,
+        Permissions.CREATE_TRAINING,
+        Permissions.EDIT_TRAINING,
+        Permissions.DELETE_TRAINING,
+        Permissions.RECORD_ATTENDANCE,
+        Permissions.VIEW_ATTENDANCE,
+        Permissions.MANAGE_PLAYERS,
+        Permissions.VIEW_PLAYER_PROFILE,
+        Permissions.VIEW_PAYMENTS,
+        Permissions.VIEW_ONLY,
+    ],
+    COACH: [
+        // Antrenör izinleri
+        Permissions.CREATE_TRAINING,
+        Permissions.EDIT_TRAINING,
+        Permissions.RECORD_ATTENDANCE,
+        Permissions.VIEW_ATTENDANCE,
+        Permissions.VIEW_PLAYER_PROFILE,
+        Permissions.VIEW_ONLY,
+    ],
+    PLAYER: [
+        // Oyuncu izinleri
+        Permissions.VIEW_ATTENDANCE,
+        Permissions.VIEW_ONLY,
+    ],
+    PARENT: [
+        // Veli izinleri
+        Permissions.VIEW_ATTENDANCE,
+        Permissions.VIEW_PLAYER_PROFILE,
+        Permissions.VIEW_ONLY,
+    ],
+}
