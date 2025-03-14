@@ -60,10 +60,10 @@ export const getTeamAnalyticsQueryFn = async ({
   return response.data;
 };
 
-export const deleteTeamMutationFn = async ({
-  organizationId,
-  teamId,
-}: TeamByIdPayloadType): Promise<{ message: string }> => {
+export const deleteTeamMutationFn = async (
+  organizationId: string,
+  teamId: string
+): Promise<{ message: string }> => {
   const response = await API.delete(
     `/organization/${organizationId}/team/${teamId}`
   );

@@ -44,6 +44,36 @@ export const getAllTrainingsQueryFn = async ({
   return response.data;
 };
 
+export const getTrainingsQueryFn = async (
+  organizationId: string,
+  teamId?: string,
+  pageNumber: number = 1,
+  pageSize: number = 10,
+  keyword?: string,
+  trainingType?: string,
+  intensity?: string
+) => {
+  let baseUrl = `/organization/${organizationId}/training`;
+  
+  if (teamId) {
+    baseUrl = `/organization/${organizationId}/team/${teamId}/training`;
+  }
+
+  const queryParams = new URLSearchParams();
+  if (keyword) queryParams.append("keyword", keyword);
+  if (pageNumber) queryParams.append("page", pageNumber.toString());
+  if (pageSize) queryParams.append("limit", pageSize.toString());
+  if (trainingType) queryParams.append("trainingType", trainingType);
+  if (intensity) queryParams.append("intensity", intensity);
+
+  const url = queryParams.toString()
+    ? `${baseUrl}?${queryParams.toString()}`
+    : baseUrl;
+
+  const response = await API.get(url);
+  return response.data;
+};
+
 export const getTrainingByIdQueryFn = async (
   organizationId: string,
   teamId: string,
@@ -70,11 +100,10 @@ export const updateTrainingMutationFn = async (
 
 export const deleteTrainingMutationFn = async (
   organizationId: string,
-  teamId: string,
   trainingId: string
 ) => {
   const response = await API.delete(
-    `/organization/${organizationId}/team/${teamId}/training/${trainingId}`
+    `/organization/${organizationId}/training/${trainingId}`
   );
   return response.data;
 };

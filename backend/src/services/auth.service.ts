@@ -72,8 +72,10 @@ export const loginOrCreateAccountService = async (data: {
 
       // 6. Set the default organization as the current organization for the user
       user.currentOrganization = organization._id as mongoose.Types.ObjectId;
-      await user.save({ session });
     }
+
+    user.lastLogin = new Date();
+    await user.save({ session });
 
     await session.commitTransaction();
     session.endSession();
@@ -190,6 +192,23 @@ export const verifyUserService = async ({
   if (!isMatch) {
     throw new UnauthorizedException("Invalid email or password");
   }
+
+  // Eğer kullanıcının currentOrganization'ı yoksa, bir tane bulup atayalım
+  if (!user.currentOrganization) {
+    // Kullanıcının üye olduğu bir organizasyonu bulalım
+    const member = await MemberModel.findOne({ userId: user._id });
+    if (member) {
+      user.currentOrganization =
+        member.organizationId as mongoose.Types.ObjectId;
+    } else {
+      // Kullanıcının bağlı olduğu bir organizasyon yoksa hata ver
+      throw new NotFoundException("User is not a member of any organization");
+    }
+  }
+
+  // Son giriş tarihini güncelle
+  user.lastLogin = new Date();
+  await user.save();
 
   return user.omitPassword();
 };

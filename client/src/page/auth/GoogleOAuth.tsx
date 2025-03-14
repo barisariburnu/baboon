@@ -9,21 +9,29 @@ const GoogleOAuth = () => {
   const navigate = useNavigate();
   const [params] = useSearchParams();
 
-  const accessToken = params.get("access_token");
-  const currentOrganization = params.get("currentOrganization");
+  const status = params.get("status");
+  const token = params.get("token");
+  const organizationId = params.get("organizationId");
 
   const { setAccessToken } = useStore();
 
   useEffect(() => {
-    if (accessToken) {
-      setAccessToken(accessToken);
-      if (currentOrganization) {
-        navigate(`/organization/${currentOrganization}`);
-      } else {
-        navigate("/");
-      }
+    if (status === "failure") {
+      // Başarısız giriş durumunda kullanıcıyı bilgilendir
+      return;
     }
-  }, [accessToken, currentOrganization, navigate, setAccessToken]);
+
+    if (token && organizationId) {
+      // Token'ı store'a kaydet
+      setAccessToken(token);
+
+      // Kullanıcı bilgilerini sessionStorage'a kaydedelim
+      // Ana sayfaya yönlendir
+      navigate(`/organization/${organizationId}`);
+    } else {
+      navigate("/");
+    }
+  }, [status, token, organizationId, navigate, setAccessToken]);
 
   return (
     <div className="flex min-h-svh flex-col items-center justify-center gap-6 bg-muted p-6 md:p-10">
@@ -40,12 +48,23 @@ const GoogleOAuth = () => {
       <Card>
         <CardContent>
           <div style={{ textAlign: "center", marginTop: "50px" }}>
-            <h1>Yaptığınız oturum açma işlemi başarısız oldu</h1>
-            <p>Google ile oturum açamadınız. Lütfen tekrar deneyin.</p>
-
-            <Button onClick={() => navigate("/")} style={{ marginTop: "20px" }}>
-              Giriş Yap
-            </Button>
+            {status === "failure" ? (
+              <>
+                <h1>Yaptığınız oturum açma işlemi başarısız oldu</h1>
+                <p>Google ile oturum açamadınız. Lütfen tekrar deneyin.</p>
+                <Button
+                  onClick={() => navigate("/")}
+                  style={{ marginTop: "20px" }}
+                >
+                  Giriş Sayfasına Dön
+                </Button>
+              </>
+            ) : (
+              <>
+                <h1>Giriş yapılıyor...</h1>
+                <p>Lütfen bekleyin, yönlendiriliyorsunuz.</p>
+              </>
+            )}
           </div>
         </CardContent>
       </Card>

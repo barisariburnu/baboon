@@ -1,24 +1,29 @@
 import { PermissionType } from "@/constant";
-import { UserType, WorkspaceWithMembersType } from "@/types/api.type";
+import { UserType } from "@/types/member.type";
+import { OrganizationWithMembersType } from "@/types/organization.type";
 import { useEffect, useState, useMemo } from "react";
 
 const usePermissions = (
-    user: UserType | undefined,
-    workspace: WorkspaceWithMembersType | undefined,
+  user: UserType | undefined,
+  organization: OrganizationWithMembersType | undefined
 ) => {
   const [permissions, setPermissions] = useState<PermissionType[]>([]);
 
   useEffect(() => {
-    if (user && workspace) {
-        const member = workspace.members.find((member) => member.userId === user._id);
+    if (user && organization) {
+      const member = organization.members.find(
+        (member) => member.userId === user._id
+      );
 
-        if (member) {
-            setPermissions(member.role.permissions || []);
-        }
+      if (member) {
+        const typedPermissions = (member.role.permissions ||
+          []) as PermissionType[];
+        setPermissions(typedPermissions);
+      }
     }
-  }, [workspace, user]);
+  }, [organization, user]);
 
   return useMemo(() => permissions, [permissions]);
-}
+};
 
 export default usePermissions;

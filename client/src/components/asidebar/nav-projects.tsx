@@ -32,7 +32,7 @@ import PermissionsGuard from "../resuable/permission-guard";
 import { Permissions } from "@/constant";
 import { useState } from "react";
 import useGetTeamsInOrganizationQuery from "@/hooks/api/use-get-teams";
-import { PaginationType } from "@/types/api.type";
+import { PaginationType } from "@/types/common.type";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { deleteTeamMutationFn } from "@/lib/team.api";
 import { toast } from "@/hooks/use-toast";
@@ -52,7 +52,7 @@ export function NavProjects() {
   const [pageSize, setPageSize] = useState(5);
 
   const { mutate, isPending: isLoading } = useMutation({
-    mutationFn: deleteTeamMutationFn,
+    mutationFn: (id: string) => deleteTeamMutationFn(organizationId, id),
   });
 
   const { data, isPending, isFetching, isError } =
@@ -74,30 +74,27 @@ export function NavProjects() {
 
   const handleConfirm = () => {
     if (!context) return;
-    mutate(
-      { organizationId, teamId: context._id },
-      {
-        onSuccess: (data) => {
-          queryClient.invalidateQueries({
-            queryKey: ["allteams", organizationId],
-          });
-          toast({
-            title: "Başarılı",
-            description: data.message,
-            variant: "success",
-          });
-          navigate(`/organization/${organizationId}`);
-          setTimeout(() => onCloseDialog(), 100);
-        },
-        onError: (error) => {
-          toast({
-            title: "Hata",
-            description: error.message,
-            variant: "destructive",
-          });
-        },
-      }
-    );
+    mutate(context._id, {
+      onSuccess: (data) => {
+        queryClient.invalidateQueries({
+          queryKey: ["allteams", organizationId],
+        });
+        toast({
+          title: "Başarılı",
+          description: data.message,
+          variant: "success",
+        });
+        navigate(`/organization/${organizationId}`);
+        setTimeout(() => onCloseDialog(), 100);
+      },
+      onError: (error) => {
+        toast({
+          title: "Hata",
+          description: error.message,
+          variant: "destructive",
+        });
+      },
+    });
   };
   return (
     <>

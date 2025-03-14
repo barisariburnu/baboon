@@ -11,9 +11,9 @@ export const AUTH_ROUTES = {
 export const PROTECTED_ROUTES = {
   ORGANIZATION: "/organization/:organizationId",
   TEAM: "/organization/:organizationId/team/:teamId",
-  TASKS: "/workspace/:workspaceId/tasks",
-  MEMBERS: "/workspace/:workspaceId/members",
-  SETTINGS: "/workspace/:workspaceId/settings",
+  TASKS: "/organization/:organizationId/tasks",
+  MEMBERS: "/organization/:organizationId/members",
+  SETTINGS: "/organization/:organizationId/settings",
 };
 
 export const BASE_ROUTE = {

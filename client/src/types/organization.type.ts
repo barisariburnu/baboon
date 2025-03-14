@@ -46,11 +46,7 @@ export type OrganizationWithMembersType = OrganizationType & {
     _id: string;
     userId: string;
     organizationId: string;
-    role: {
-      _id: string;
-      name: string;
-      permissions: string[];
-    };
+    role: RoleType;
     joinedAt: string;
     createdAt: string;
   }[];

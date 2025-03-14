@@ -27,8 +27,8 @@ type ItemType = {
 export function NavMain() {
   const { hasPermission } = useAuthContext();
 
-  const canManageWorkspaceSettings = hasPermission(
-    Permissions.MANAGE_WORKSPACE_SETTINGS
+  const canManageOrganizationSettings = hasPermission(
+    Permissions.MANAGE_ORGANIZATION_SETTINGS
   );
 
   const organizationId = useOrganizationId();
@@ -52,7 +52,7 @@ export function NavMain() {
       url: `/organization/${organizationId}/members`,
       icon: Users,
     },
-    ...(canManageWorkspaceSettings
+    ...(canManageOrganizationSettings
       ? [
           {
             title: "Settings",

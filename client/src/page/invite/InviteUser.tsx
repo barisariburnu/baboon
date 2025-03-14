@@ -11,7 +11,7 @@ import Logo from "@/components/logo";
 import { Button } from "@/components/ui/button";
 import { BASE_ROUTE } from "@/routes/common/routePaths";
 import useAuth from "@/hooks/api/use-auth";
-import { invitedUserJoinWorkspaceMutationFn } from "@/lib/api";
+import { invitedUserJoinOrganizationMutationFn } from "@/lib/member.api";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { toast } from "@/hooks/use-toast";
 
@@ -27,7 +27,7 @@ const InviteUser = () => {
   const user = authData?.user;
 
   const { mutate, isPending: isLoading } = useMutation({
-    mutationFn: invitedUserJoinWorkspaceMutationFn,
+    mutationFn: invitedUserJoinOrganizationMutationFn,
   });
 
   const returnUrl = encodeURIComponent(
@@ -41,7 +41,7 @@ const InviteUser = () => {
         queryClient.resetQueries({
           queryKey: ["userOrganizations"],
         });
-        navigate(`/organization/${data.workspaceId}`);
+        navigate(`/organization/${data.organizationId}`);
       },
       onError: (error) => {
         toast({

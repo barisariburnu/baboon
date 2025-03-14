@@ -5,21 +5,21 @@ import { registerSchema } from "../validation/auth.validation";
 import { HTTP_STATUS } from "../config/http.config";
 import { registerUserService } from "../services/auth.service";
 import passport from "passport";
-import { 
-  createResource, 
-  jsonApiSuccess, 
-  jsonApiError, 
-  createError 
+import {
+  createResource,
+  jsonApiSuccess,
+  jsonApiError,
+  createError,
 } from "../utils/jsonApiResponse";
 import { ErrorCodeEnum } from "../enums/error-code.enum";
 import { Types } from "mongoose";
 
 /**
  * Google giriş callback işlemini yönetir.
- * 
+ *
  * Bu controller, Google OAuth işlemi tamamlandıktan sonra kullanıcıyı uygun sayfaya yönlendirir.
  * Kullanıcının mevcut organizasyonu varsa, organizasyon dashboard'una yönlendirilir.
- * 
+ *
  * @param req Express istek nesnesi
  * @param res Express yanıt nesnesi
  * @returns Yönlendirme veya JSON:API formatında hata yanıtı
@@ -27,21 +27,22 @@ import { Types } from "mongoose";
 export const googleLoginCallback = asyncHandler(
   async (req: Request, res: Response) => {
     try {
+      const jwt = req.jwt;
       const currentOrganization = req.user?.currentOrganization;
-      if (!currentOrganization) {
+
+      if (!jwt || !currentOrganization) {
         // Redirect to frontend with failure status
         return res.redirect(
           `${config.FRONTEND_GOOGLE_CALLBACK_URL}?status=failure`
         );
       }
 
-      // Redirect to organization dashboard
       return res.redirect(
-        `${config.FRONTEND_ORIGIN}/organization/${currentOrganization}`
+        `${config.FRONTEND_GOOGLE_CALLBACK_URL}?status=success&access_token=${jwt}&current_workspace=${currentOrganization}`
       );
     } catch (error: any) {
       console.error("Error in googleLoginCallback:", error);
-      
+
       // In case of error during redirect, create error response
       const apiError = createError(
         HTTP_STATUS.INTERNAL_SERVER_ERROR.toString(),
@@ -57,10 +58,10 @@ export const googleLoginCallback = asyncHandler(
 
 /**
  * Kullanıcı kaydı işlemini yönetir.
- * 
+ *
  * Bu controller, yeni bir kullanıcı kaydı oluşturur ve varsayılan bir organizasyon oluşturur.
  * Kayıt işlemi başarılı olursa, kullanıcı ve organizasyon bilgilerini JSON:API formatında döndürür.
- * 
+ *
  * @param req Express istek nesnesi
  * @param res Express yanıt nesnesi
  * @returns JSON:API formatında başarı veya hata yanıtı
@@ -70,7 +71,7 @@ export const registerUserController = asyncHandler(
     try {
       const body = registerSchema.parse({ ...req.body });
       const result = await registerUserService(body);
-      
+
       // Ensure userId and organizationId are properly typed
       const userId = result.userId as Types.ObjectId;
       const organizationId = result.organizationId as Types.ObjectId;
@@ -84,11 +85,11 @@ export const registerUserController = asyncHandler(
         },
         {
           organization: {
-            data: { type: "organization", id: organizationId.toString() }
-          }
+            data: { type: "organization", id: organizationId.toString() },
+          },
         },
         {
-          self: `/api/v1/users/${userId}`
+          self: `/api/v1/users/${userId}`,
         }
       );
 
@@ -97,15 +98,15 @@ export const registerUserController = asyncHandler(
         "organization",
         organizationId.toString(),
         {
-          createdAt: new Date()
+          createdAt: new Date(),
         },
         {
           owner: {
-            data: { type: "user", id: userId.toString() }
-          }
+            data: { type: "user", id: userId.toString() },
+          },
         },
         {
-          self: `/api/v1/organization/${organizationId}`
+          self: `/api/v1/organization/${organizationId}`,
         }
       );
 
@@ -115,15 +116,15 @@ export const registerUserController = asyncHandler(
         userResource,
         [organizationResource], // Include organization as related resource
         {
-          message: "Kullanıcı başarıyla kaydedildi"
+          message: "Kullanıcı başarıyla kaydedildi",
         },
         {
-          self: `/api/v1/auth/register`
+          self: `/api/v1/auth/register`,
         }
       );
     } catch (error: any) {
       console.error("Error in registerUserController:", error);
-      
+
       const apiError = createError(
         HTTP_STATUS.INTERNAL_SERVER_ERROR.toString(),
         "Registration failed",
@@ -138,10 +139,10 @@ export const registerUserController = asyncHandler(
 
 /**
  * Kullanıcı girişi işlemini yönetir.
- * 
+ *
  * Bu controller, kullanıcı kimlik doğrulama işlemini gerçekleştirir.
  * Giriş başarılı olursa, kullanıcı bilgilerini JSON:API formatında döndürür.
- * 
+ *
  * @param req Express istek nesnesi
  * @param res Express yanıt nesnesi
  * @param next Express sonraki middleware fonksiyonu
@@ -164,7 +165,9 @@ export const loginUserController = asyncHandler(
             ErrorCodeEnum.AUTH_LOGIN_FAILED
           );
 
-          return jsonApiError(res, HTTP_STATUS.INTERNAL_SERVER_ERROR, [apiError]);
+          return jsonApiError(res, HTTP_STATUS.INTERNAL_SERVER_ERROR, [
+            apiError,
+          ]);
         }
 
         if (!user) {
@@ -187,7 +190,9 @@ export const loginUserController = asyncHandler(
               ErrorCodeEnum.AUTH_LOGIN_FAILED
             );
 
-            return jsonApiError(res, HTTP_STATUS.INTERNAL_SERVER_ERROR, [apiError]);
+            return jsonApiError(res, HTTP_STATUS.INTERNAL_SERVER_ERROR, [
+              apiError,
+            ]);
           }
 
           // Create user resource
@@ -204,12 +209,15 @@ export const loginUserController = asyncHandler(
               // Include relationships if available
               ...(user.currentOrganization && {
                 currentOrganization: {
-                  data: { type: "organization", id: user.currentOrganization.toString() }
-                }
-              })
+                  data: {
+                    type: "organization",
+                    id: user.currentOrganization.toString(),
+                  },
+                },
+              }),
             },
             {
-              self: `/api/v1/users/${user._id}`
+              self: `/api/v1/users/${user._id}`,
             }
           );
 
@@ -219,10 +227,10 @@ export const loginUserController = asyncHandler(
             userResource,
             [], // No included resources
             {
-              message: "Kullanıcı başarıyla giriş yaptı"
+              message: "Kullanıcı başarıyla giriş yaptı",
             },
             {
-              self: `/api/v1/auth/login`
+              self: `/api/v1/auth/login`,
             }
           );
         });
@@ -233,10 +241,10 @@ export const loginUserController = asyncHandler(
 
 /**
  * Kullanıcı çıkış işlemini yönetir.
- * 
+ *
  * Bu controller, kullanıcı çıkış işlemini gerçekleştirir.
  * Çıkış başarılı olursa, çıkış bilgilerini JSON:API formatında döndürür.
- * 
+ *
  * @param req Express istek nesnesi
  * @param res Express yanıt nesnesi
  * @param next Express sonraki middleware fonksiyonu
@@ -248,7 +256,7 @@ export const logoutUserController = asyncHandler(
       req.logout((err) => {
         if (err) {
           console.error("Failed to logout user", err);
-          
+
           const apiError = createError(
             HTTP_STATUS.INTERNAL_SERVER_ERROR.toString(),
             "Logout failed",
@@ -256,27 +264,29 @@ export const logoutUserController = asyncHandler(
             ErrorCodeEnum.AUTH_LOGOUT_FAILED
           );
 
-          return jsonApiError(res, HTTP_STATUS.INTERNAL_SERVER_ERROR, [apiError]);
+          return jsonApiError(res, HTTP_STATUS.INTERNAL_SERVER_ERROR, [
+            apiError,
+          ]);
         }
       });
 
       req.session = null;
-      
+
       return jsonApiSuccess(
         res,
         HTTP_STATUS.OK,
         createResource("session", "logout", { status: "success" }),
         [], // No included resources
         {
-          message: "Kullanıcı başarıyla çıkış yaptı"
+          message: "Kullanıcı başarıyla çıkış yaptı",
         },
         {
-          self: `/api/v1/auth/logout`
+          self: `/api/v1/auth/logout`,
         }
       );
     } catch (error: any) {
       console.error("Error in logoutUserController:", error);
-      
+
       const apiError = createError(
         HTTP_STATUS.INTERNAL_SERVER_ERROR.toString(),
         "Logout failed",

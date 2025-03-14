@@ -7,7 +7,7 @@ export type UserType = {
   lastLogin: null;
   createdAt: Date;
   updatedAt: Date;
-  currentWorkspace: {
+  currentOrganization: {
     _id: string;
     name: string;
     owner: string;
@@ -18,6 +18,7 @@ export type UserType = {
 export type RoleType = {
   _id: string;
   name: string;
+  permissions: string[];
 };
 
 export type CurrentUserResponseType = {

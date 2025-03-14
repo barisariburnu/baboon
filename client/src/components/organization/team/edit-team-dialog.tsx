@@ -1,4 +1,4 @@
-import { Edit, Edit3 } from "lucide-react";
+import { Edit3 } from "lucide-react";
 import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog";
 import EditTeamForm from "./edit-team-form";
 import { TeamType } from "@/types/team.type";

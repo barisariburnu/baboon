@@ -1,4 +1,4 @@
-import { CurrentUserResponseType } from "@/types/api.type";
+import { CurrentUserResponseType } from "@/types/member.type";
 import API from "./axios-client";
 import { loginType, registerType, LoginResponseType } from "@/types/auth.type";
 
