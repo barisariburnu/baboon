@@ -27,10 +27,10 @@ export const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
   isLoading,
   onClose,
   onConfirm,
-  title = "Confirm Action",
-  description = "Are you sure you want to perform this action?",
-  confirmText = "Confirm",
-  cancelText = "Cancel",
+  title = "Onaylama",
+  description = "Bu işlemi onaylıyor musunuz?",
+  confirmText = "Onayla",
+  cancelText = "Vazgeç",
   children,
 }) => {
   const handleClose = () => {

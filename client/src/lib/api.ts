@@ -212,9 +212,9 @@ export const getAllTasksQueryFn = async ({
   status,
   dueDate,
   pageNumber,
-  pageSize
+  pageSize,
 }: AllTaskPayloadType): Promise<AllTaskResponseType> => {
-  const baseUrl = `/task/workspace/${workspaceId}/all`; 
+  const baseUrl = `/task/workspace/${workspaceId}/all`;
 
   const queryParams = new URLSearchParams();
   if (keyword) queryParams.append("keyword", keyword);
@@ -229,7 +229,7 @@ export const getAllTasksQueryFn = async ({
   const url = queryParams.toString()
     ? `${baseUrl}?${queryParams.toString()}`
     : baseUrl;
-    
+
   const response = await API.get(url);
   return response.data;
 };

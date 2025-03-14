@@ -9,13 +9,13 @@ export const AUTH_ROUTES = {
 };
 
 export const PROTECTED_ROUTES = {
-  WORKSPACE: "/workspace/:workspaceId",
+  ORGANIZATION: "/organization/:organizationId",
+  TEAM: "/organization/:organizationId/team/:teamId",
   TASKS: "/workspace/:workspaceId/tasks",
   MEMBERS: "/workspace/:workspaceId/members",
   SETTINGS: "/workspace/:workspaceId/settings",
-  PROJECT_DETAILS: "/workspace/:workspaceId/project/:projectId",
 };
 
 export const BASE_ROUTE = {
-  INVITE_URL: "/invite/workspace/:inviteCode/join",
+  INVITE_URL: "/invite/organization/:inviteCode/join",
 };

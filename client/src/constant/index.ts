@@ -1,18 +1,20 @@
-export const TaskStatusEnum = {
-  BACKLOG: "BACKLOG",
-  TODO: "TODO",
-  IN_PROGRESS: "IN_PROGRESS",
-  IN_REVIEW: "IN_REVIEW",
-  DONE: "DONE",
+export const IntensityEnum = {
+  LOW: "DÜŞÜK",
+  MEDIUM: "ORTA",
+  HIGH: "YÜKSEK",
 } as const;
 
-export const TaskPriorityEnum = {
-  LOW: "LOW",
-  MEDIUM: "MEDIUM",
-  HIGH: "HIGH",
+export const TrainingTypeEnum = {
+  TECHNICAL: "TEKNİK",
+  TACTICAL: "TAKTIK",
+  PHYSICAL: "FIZİKSEL",
+  MATCH: "MAC",
+  RECOVERY: "TOPARLANMA",
+  MIXED: "KARMA",
 } as const;
-export type TaskStatusEnumType = keyof typeof TaskStatusEnum;
-export type TaskPriorityEnumType = keyof typeof TaskPriorityEnum;
+
+export type IntensityEnumType = keyof typeof IntensityEnum;
+export type TrainingTypeEnumType = keyof typeof TrainingTypeEnum;
 
 export const Permissions = {
   CREATE_WORKSPACE: "CREATE_WORKSPACE",
@@ -22,6 +24,12 @@ export const Permissions = {
   ADD_MEMBER: "ADD_MEMBER",
   CHANGE_MEMBER_ROLE: "CHANGE_MEMBER_ROLE",
   REMOVE_MEMBER: "REMOVE_MEMBER",
+  CREATE_TEAM: "CREATE_TEAM",
+  EDIT_TEAM: "EDIT_TEAM",
+  DELETE_TEAM: "DELETE_TEAM",
+  CREATE_TRAINING: "CREATE_TRAINING",
+  EDIT_TRAINING: "EDIT_TRAINING",
+  DELETE_TRAINING: "DELETE_TRAINING",
   CREATE_PROJECT: "CREATE_PROJECT",
   EDIT_PROJECT: "EDIT_PROJECT",
   DELETE_PROJECT: "DELETE_PROJECT",

@@ -39,13 +39,13 @@ const InviteUser = () => {
     mutate(inviteCode, {
       onSuccess: (data) => {
         queryClient.resetQueries({
-          queryKey: ["userWorkspaces"],
+          queryKey: ["userOrganizations"],
         });
-        navigate(`/workspace/${data.workspaceId}`);
+        navigate(`/organization/${data.workspaceId}`);
       },
       onError: (error) => {
         toast({
-          title: "Error",
+          title: "Hata",
           description: error.message,
           variant: "destructive",
         });
@@ -61,17 +61,17 @@ const InviteUser = () => {
           className="flex items-center gap-2 self-center font-medium"
         >
           <Logo />
-          Team Sync.
+          Team Baboon.
         </Link>
         <div className="flex flex-col gap-6">
           <Card>
             <CardHeader className="text-center">
               <CardTitle className="text-xl">
-                Hey there! You're invited to join a TeamSync Workspace!
+                Merhaba! Bir TeamBaboon Organizasyonuna katılmaya davetlisiniz!
               </CardTitle>
               <CardDescription>
-                Looks like you need to be logged into your TeamSync account to
-                join this Workspace.
+                Bu Organizasyona katılmak için TeamBaboon hesabınıza giriş
+                yapmanız gerekiyor gibi görünüyor.
               </CardDescription>
             </CardHeader>
             <CardContent>
@@ -90,7 +90,7 @@ const InviteUser = () => {
                           {isLoading && (
                             <Loader className="!w-6 !h-6 animate-spin" />
                           )}
-                          Join the Workspace
+                          Organizasyona katıl
                         </Button>
                       </form>
                     </div>
@@ -100,14 +100,14 @@ const InviteUser = () => {
                         className="flex-1 w-full text-base"
                         to={`/sign-up?returnUrl=${returnUrl}`}
                       >
-                        <Button className="w-full">Signup</Button>
+                        <Button className="w-full">Kayıt Ol</Button>
                       </Link>
                       <Link
                         className="flex-1 w-full text-base"
                         to={`/?returnUrl=${returnUrl}`}
                       >
                         <Button variant="secondary" className="w-full border">
-                          Login
+                          Giriş Yap
                         </Button>
                       </Link>
                     </div>

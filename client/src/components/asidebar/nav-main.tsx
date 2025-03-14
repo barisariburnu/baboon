@@ -14,7 +14,7 @@ import {
   SidebarMenuItem,
 } from "@/components/ui/sidebar";
 import { Link, useLocation } from "react-router-dom";
-import useWorkspaceId from "@/hooks/use-workspace-id";
+import useOrganizationId from "@/hooks/use-organization-id";
 import { useAuthContext } from "@/context/auth-provider";
 import { Permissions } from "@/constant";
 
@@ -31,7 +31,7 @@ export function NavMain() {
     Permissions.MANAGE_WORKSPACE_SETTINGS
   );
 
-  const workspaceId = useWorkspaceId();
+  const organizationId = useOrganizationId();
   const location = useLocation();
 
   const pathname = location.pathname;
@@ -39,24 +39,24 @@ export function NavMain() {
   const items: ItemType[] = [
     {
       title: "Dashboard",
-      url: `/workspace/${workspaceId}`,
+      url: `/organization/${organizationId}`,
       icon: LayoutDashboard,
     },
     {
       title: "Tasks",
-      url: `/workspace/${workspaceId}/tasks`,
+      url: `/organization/${organizationId}/tasks`,
       icon: CheckCircle,
     },
     {
       title: "Members",
-      url: `/workspace/${workspaceId}/members`,
+      url: `/organization/${organizationId}/members`,
       icon: Users,
     },
     ...(canManageWorkspaceSettings
       ? [
           {
             title: "Settings",
-            url: `/workspace/${workspaceId}/settings`,
+            url: `/organization/${organizationId}/settings`,
             icon: Settings,
           },
         ]

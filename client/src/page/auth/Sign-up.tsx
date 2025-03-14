@@ -22,7 +22,7 @@ import { Input } from "@/components/ui/input";
 import Logo from "@/components/logo";
 import GoogleOauthButton from "@/components/auth/google-oauth-button";
 import { useMutation } from "@tanstack/react-query";
-import { registerMutationFn } from "@/lib/api";
+import { registerMutationFn } from "@/lib/auth.api";
 import { toast } from "@/hooks/use-toast";
 import { Loader } from "lucide-react";
 
@@ -35,13 +35,13 @@ const SignUp = () => {
 
   const formSchema = z.object({
     name: z.string().trim().min(1, {
-      message: "Name is required",
+      message: "Adı alanı gerekli",
     }),
-    email: z.string().trim().email("Invalid email address").min(1, {
-      message: "Workspace name is required",
+    email: z.string().trim().email("Geçersiz email adresi").min(1, {
+      message: "Email alanı gerekli",
     }),
     password: z.string().trim().min(1, {
-      message: "Password is required",
+      message: "Parola alanı gerekli",
     }),
   });
 
@@ -63,7 +63,7 @@ const SignUp = () => {
       },
       onError: (error) => {
         toast({
-          title: "Error",
+          title: "Hata",
           description: error.message,
           variant: "destructive",
         });
@@ -79,14 +79,14 @@ const SignUp = () => {
           className="flex items-center gap-2 self-center font-medium"
         >
           <Logo />
-          Team Sync.
+          Team Baboon.
         </Link>
         <div className="flex flex-col gap-6">
           <Card>
             <CardHeader className="text-center">
-              <CardTitle className="text-xl">Create an account</CardTitle>
+              <CardTitle className="text-xl">Kayıt Ol</CardTitle>
               <CardDescription>
-                Signup with your Email or Google account
+                Email veya Google hesabınızla kayıt olun
               </CardDescription>
             </CardHeader>
             <CardContent>
@@ -98,7 +98,7 @@ const SignUp = () => {
                     </div>
                     <div className="relative text-center text-sm after:absolute after:inset-0 after:top-1/2 after:z-0 after:flex after:items-center after:border-t after:border-border">
                       <span className="relative z-10 bg-background px-2 text-muted-foreground">
-                        Or continue with
+                        veya
                       </span>
                     </div>
                     <div className="grid gap-2">
@@ -109,11 +109,11 @@ const SignUp = () => {
                           render={({ field }) => (
                             <FormItem>
                               <FormLabel className="dark:text-[#f1f7feb5] text-sm">
-                                Name
+                                Ad
                               </FormLabel>
                               <FormControl>
                                 <Input
-                                  placeholder="Joh Doe"
+                                  placeholder="Ahmet Yılmaz"
                                   className="!h-[48px]"
                                   {...field}
                                 />
@@ -135,7 +135,7 @@ const SignUp = () => {
                               </FormLabel>
                               <FormControl>
                                 <Input
-                                  placeholder="m@example.com"
+                                  placeholder="mehmet@gmail.com"
                                   className="!h-[48px]"
                                   {...field}
                                 />
@@ -153,7 +153,7 @@ const SignUp = () => {
                           render={({ field }) => (
                             <FormItem>
                               <FormLabel className="dark:text-[#f1f7feb5] text-sm">
-                                Password
+                                Parola
                               </FormLabel>
                               <FormControl>
                                 <Input
@@ -168,15 +168,19 @@ const SignUp = () => {
                           )}
                         />
                       </div>
-                      <Button disabled={isPending} type="submit" className="w-full">
+                      <Button
+                        disabled={isPending}
+                        type="submit"
+                        className="w-full"
+                      >
                         {isPending && <Loader className="animate-spin" />}
-                        Sign up
+                        Kayıt Ol
                       </Button>
                     </div>
                     <div className="text-center text-sm">
-                      Already have an account?{" "}
+                      Hesabınız var mı?{" "}
                       <Link to="/" className="underline underline-offset-4">
-                        Sign in
+                        Giriş Yap
                       </Link>
                     </div>
                   </div>
@@ -185,8 +189,8 @@ const SignUp = () => {
             </CardContent>
           </Card>
           <div className="text-balance text-center text-xs text-muted-foreground [&_a]:underline [&_a]:underline-offset-4 [&_a]:hover:text-primary  ">
-            By clicking continue, you agree to our{" "}
-            <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>.
+            Kayıt olarak, <a href="#">Kullanıcı Sözleşmesi</a> ve{" "}
+            <a href="#">Gizlilik Politikası</a> kabul etmiş olursunuz.
           </div>
         </div>
       </div>

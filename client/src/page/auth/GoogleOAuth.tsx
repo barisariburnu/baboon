@@ -10,20 +10,20 @@ const GoogleOAuth = () => {
   const [params] = useSearchParams();
 
   const accessToken = params.get("access_token");
-  const currentWorkspace = params.get("currentWorkspace");
+  const currentOrganization = params.get("currentOrganization");
 
   const { setAccessToken } = useStore();
 
   useEffect(() => {
     if (accessToken) {
       setAccessToken(accessToken);
-      if (currentWorkspace) {
-        navigate(`/workspace/${currentWorkspace}`);
+      if (currentOrganization) {
+        navigate(`/organization/${currentOrganization}`);
       } else {
         navigate("/");
       }
     }
-  }, [accessToken, currentWorkspace, navigate, setAccessToken]);
+  }, [accessToken, currentOrganization, navigate, setAccessToken]);
 
   return (
     <div className="flex min-h-svh flex-col items-center justify-center gap-6 bg-muted p-6 md:p-10">
@@ -33,18 +33,18 @@ const GoogleOAuth = () => {
           className="flex items-center gap-2 self-center font-medium"
         >
           <Logo />
-          Team Sync.
+          Team Baboon.
         </Link>
         <div className="flex flex-col gap-6"></div>
       </div>
       <Card>
         <CardContent>
           <div style={{ textAlign: "center", marginTop: "50px" }}>
-            <h1>Authentication Failed</h1>
-            <p>We couldn't sign you in with Google. Please try again.</p>
+            <h1>Yaptığınız oturum açma işlemi başarısız oldu</h1>
+            <p>Google ile oturum açamadınız. Lütfen tekrar deneyin.</p>
 
             <Button onClick={() => navigate("/")} style={{ marginTop: "20px" }}>
-              Back to Login
+              Giriş Yap
             </Button>
           </div>
         </CardContent>

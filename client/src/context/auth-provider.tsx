@@ -1,23 +1,24 @@
 import { createContext, useContext, useEffect } from "react";
 import useAuth from "@/hooks/api/use-auth";
-import { UserType, WorkspaceType } from "@/types/api.type";
-import useWorkspaceId from "@/hooks/use-workspace-id";
-import useGetWorkspaceQuery from "@/hooks/api/use-get-workspace";
+import { UserType } from "@/types/member.type";
+import { OrganizationType } from "@/types/organization.type";
+import useOrganizationId from "@/hooks/use-organization-id";
+import useGetOrganizationQuery from "@/hooks/api/use-get-organization";
 import { useNavigate } from "react-router-dom";
-import usePermissions from "@/hooks/use-permissions"; 
+import usePermissions from "@/hooks/use-permissions";
 import { PermissionType } from "@/constant";
 
 // Define the context shape
 type AuthContextType = {
   user?: UserType;
-  workspace?: WorkspaceType;
+  organization?: OrganizationType;
   hasPermission: (permission: PermissionType) => boolean;
   isLoading: boolean;
-  workspaceLoading: boolean;
+  organizationLoading: boolean;
   isFetching: boolean;
   error: any;
   refetchAuth: () => void;
-  refetchWorkspace: () => void;
+  refetchOrganization: () => void;
 };
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
@@ -25,7 +26,7 @@ const AuthContext = createContext<AuthContextType | undefined>(undefined);
 export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
   children,
 }) => {
-  const workspaceId = useWorkspaceId();
+  const organizationId = useOrganizationId();
   const navigate = useNavigate();
 
   const {
@@ -39,23 +40,23 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
   const user = authData?.user;
 
   const {
-    data: workspaceData,
-    isLoading: workspaceLoading,
-    error: workspaceError,
-    refetch: refetchWorkspace,
-  } = useGetWorkspaceQuery(workspaceId);
+    data: organizationData,
+    isLoading: organizationLoading,
+    error: organizationError,
+    refetch: refetchOrganization,
+  } = useGetOrganizationQuery(organizationId);
 
-  const workspace = workspaceData?.workspace;
+  const organization = organizationData?.organization;
 
   useEffect(() => {
-    if (workspaceError) {
-      if (workspaceError?.errorCode === "ACCESS_UNAUTHORIZED") {
+    if (organizationError) {
+      if (organizationError?.errorCode === "ACCESS_UNAUTHORIZED") {
         navigate("/");
       }
     }
-  }, [navigate, workspaceError]);
+  }, [navigate, organizationError]);
 
-  const permissions = usePermissions(user, workspace);
+  const permissions = usePermissions(user, organization);
 
   const hasPermission = (permission: PermissionType): boolean => {
     return permissions.includes(permission);
@@ -65,14 +66,14 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
     <AuthContext.Provider
       value={{
         user,
-        workspace,
+        organization,
         hasPermission,
-        error: authError || workspaceError,
+        error: authError || organizationError,
         isLoading,
         isFetching,
-        workspaceLoading,
+        organizationLoading,
         refetchAuth,
-        refetchWorkspace,
+        refetchOrganization,
       }}
     >
       {children}

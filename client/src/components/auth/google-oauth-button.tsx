@@ -21,7 +21,7 @@ const GoogleOauthButton = (props: { label: string }) => {
           fill="currentColor"
         />
       </svg>
-      {label} with Google
+      Google ile {label}
     </Button>
   );
 };

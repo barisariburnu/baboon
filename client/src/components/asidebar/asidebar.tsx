@@ -25,17 +25,17 @@ import {
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import Logo from "@/components/logo";
 import LogoutDialog from "./logout-dialog";
-import { WorkspaceSwitcher } from "./workspace-switcher";
+import { OrganizationSwitcher } from "./organization-switcher";
 import { NavMain } from "./nav-main";
 import { NavProjects } from "./nav-projects";
 import { Separator } from "../ui/separator";
-import useWorkspaceId from "@/hooks/use-workspace-id";
+import useOrganizationId from "@/hooks/use-organization-id";
 import { useAuthContext } from "@/context/auth-provider";
 
 const Asidebar = () => {
   const { isLoading, user } = useAuthContext();
   const { open } = useSidebar();
-  const workspaceId = useWorkspaceId();
+  const organizationId = useOrganizationId();
 
   const [isOpen, setIsOpen] = useState(false);
 
@@ -44,13 +44,13 @@ const Asidebar = () => {
       <Sidebar collapsible="icon">
         <SidebarHeader className="!py-0 dark:bg-background">
           <div className="flex h-[50px] items-center justify-start w-full px-1">
-            <Logo url={`/workspace/${workspaceId}`} />
+            <Logo url={`/organization/${organizationId}`} />
             {open && (
               <Link
-                to={`/workspace/${workspaceId}`}
+                to={`/organization/${organizationId}`}
                 className="hidden md:flex ml-2 items-center gap-2 self-center font-medium"
               >
-                Team Sync.
+                Team Baboon.
               </Link>
             )}
           </div>
@@ -58,7 +58,7 @@ const Asidebar = () => {
         <SidebarContent className=" !mt-0 dark:bg-background">
           <SidebarGroup className="!py-0">
             <SidebarGroupContent>
-              <WorkspaceSwitcher />
+              <OrganizationSwitcher />
               <Separator />
               <NavMain />
               <Separator />
@@ -92,9 +92,7 @@ const Asidebar = () => {
                         <span className="truncate font-semibold">
                           {user?.name}
                         </span>
-                        <span className="truncate text-xs">
-                          {user?.email}
-                        </span>
+                        <span className="truncate text-xs">{user?.email}</span>
                       </div>
                       <EllipsisIcon className="ml-auto size-4" />
                     </SidebarMenuButton>
@@ -109,7 +107,7 @@ const Asidebar = () => {
                     <DropdownMenuSeparator />
                     <DropdownMenuItem onClick={() => setIsOpen(true)}>
                       <LogOut />
-                      Log out
+                      Güvenli Çıkış Yap
                     </DropdownMenuItem>
                   </DropdownMenuContent>
                 </DropdownMenu>

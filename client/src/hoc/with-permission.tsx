@@ -1,6 +1,7 @@
 import { PermissionType } from "@/constant";
 import { useAuthContext } from "@/context/auth-provider";
-import useWorkspaceId from "@/hooks/use-workspace-id";
+import useOrganizationId from "@/hooks/use-organization-id";
+import { Loader } from "lucide-react";
 import { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 
@@ -11,16 +12,20 @@ const withPermission = (
   const WithPermission = (props: any) => {
     const { user, hasPermission, isLoading } = useAuthContext();
     const navigate = useNavigate();
-    const workspaceId = useWorkspaceId();
+    const organizationId = useOrganizationId();
 
     useEffect(() => {
       if (!user || !hasPermission(requiredPermission)) {
-        navigate(`/workspace/${workspaceId}`);
+        navigate(`/organization/${organizationId}`);
       }
-    }, [user, hasPermission, navigate, workspaceId]);
+    }, [user, hasPermission, navigate, organizationId]);
 
     if (isLoading) {
-      return <div>Loading...</div>;
+      return (
+        <div>
+          <Loader className="w-6 h-6 animate-spin" />
+        </div>
+      );
     }
 
     // Check if use has the required permission

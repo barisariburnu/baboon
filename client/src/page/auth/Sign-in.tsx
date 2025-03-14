@@ -21,7 +21,7 @@ import {
 import { Input } from "@/components/ui/input";
 import Logo from "@/components/logo";
 import GoogleOauthButton from "@/components/auth/google-oauth-button";
-import { loginMutationFn } from "@/lib/api";
+import { loginMutationFn } from "@/lib/auth.api";
 import { useMutation } from "@tanstack/react-query";
 import { toast } from "@/hooks/use-toast";
 import { Loader } from "lucide-react";
@@ -39,11 +39,11 @@ const SignIn = () => {
   });
 
   const formSchema = z.object({
-    email: z.string().trim().email("Invalid email address").min(1, {
-      message: "Workspace name is required",
+    email: z.string().trim().email("Geçersiz email adresi").min(1, {
+      message: "Email alanı gerekli",
     }),
     password: z.string().trim().min(1, {
-      message: "Password is required",
+      message: "Parola alanı gerekli",
     }),
   });
 
@@ -65,11 +65,11 @@ const SignIn = () => {
 
         setAccessToken(accessToken);
         const decodedUrl = returnUrl ? decodeURIComponent(returnUrl) : null;
-        navigate(decodedUrl || `/workspace/${user.currentWorkspace}`);
+        navigate(decodedUrl || `/organization/${user.currentOrganization}`);
       },
       onError: (error) => {
         toast({
-          title: "Error",
+          title: "Hata",
           description: error.message,
           variant: "destructive",
         });
@@ -85,14 +85,14 @@ const SignIn = () => {
           className="flex items-center gap-2 self-center font-medium"
         >
           <Logo />
-          Team Sync.
+          Team Baboon.
         </Link>
         <div className="flex flex-col gap-6">
           <Card>
             <CardHeader className="text-center">
-              <CardTitle className="text-xl">Welcome back</CardTitle>
+              <CardTitle className="text-xl">Merhaba</CardTitle>
               <CardDescription>
-                Login with your Email or Google account
+                Giriş yapın veya Google hesabınızla devam edin
               </CardDescription>
             </CardHeader>
             <CardContent>
@@ -104,7 +104,7 @@ const SignIn = () => {
                     </div>
                     <div className="relative text-center text-sm after:absolute after:inset-0 after:top-1/2 after:z-0 after:flex after:items-center after:border-t after:border-border">
                       <span className="relative z-10 bg-background px-2 text-muted-foreground">
-                        Or continue with
+                        veya
                       </span>
                     </div>
                     <div className="grid gap-3">
@@ -119,7 +119,7 @@ const SignIn = () => {
                               </FormLabel>
                               <FormControl>
                                 <Input
-                                  placeholder="m@example.com"
+                                  placeholder="mehmet@gmail.com"
                                   className="!h-[48px]"
                                   {...field}
                                 />
@@ -138,13 +138,13 @@ const SignIn = () => {
                             <FormItem>
                               <div className="flex items-center">
                                 <FormLabel className="dark:text-[#f1f7feb5] text-sm">
-                                  Password
+                                  Parola
                                 </FormLabel>
                                 <a
                                   href="#"
                                   className="ml-auto text-sm underline-offset-4 hover:underline"
                                 >
-                                  Forgot your password?
+                                  Parolayı mı unuttunuz?
                                 </a>
                               </div>
                               <FormControl>
@@ -160,18 +160,22 @@ const SignIn = () => {
                           )}
                         />
                       </div>
-                      <Button disabled={isPending} type="submit" className="w-full">
+                      <Button
+                        disabled={isPending}
+                        type="submit"
+                        className="w-full"
+                      >
                         {isPending && <Loader className="animate-spin" />}
-                        Login
+                        Giriş Yap
                       </Button>
                     </div>
                     <div className="text-center text-sm">
-                      Don&apos;t have an account?{" "}
+                      Hesabınız yok mu?{" "}
                       <Link
                         to="/sign-up"
                         className="underline underline-offset-4"
                       >
-                        Sign up
+                        Kayıt Ol
                       </Link>
                     </div>
                   </div>
@@ -180,8 +184,8 @@ const SignIn = () => {
             </CardContent>
           </Card>
           <div className="text-balance text-center text-xs text-muted-foreground [&_a]:underline [&_a]:underline-offset-4 [&_a]:hover:text-primary  ">
-            By clicking continue, you agree to our{" "}
-            <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>.
+            Giriş yaparak <a href="#">Kullanım Şartları</a> ve{" "}
+            <a href="#">Gizlilik Politikası</a> kabul etmiş olursunuz.
           </div>
         </div>
       </div>

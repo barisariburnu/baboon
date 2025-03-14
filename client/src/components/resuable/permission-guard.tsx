@@ -15,11 +15,13 @@ const PermissionsGuard: React.FC<PermissionsGuardProps> = ({
   const { hasPermission } = useAuthContext();
 
   if (!hasPermission(requiredPermission)) {
-    return (showMessage && (
-       <div className="text-center text-sm pt-3 italic w-full text-muted-foreground">
-        You do not have permission to access this page.
-       </div>
-    ));
+    return (
+      showMessage && (
+        <div className="text-center text-sm pt-3 italic w-full text-muted-foreground">
+          Bu sayfaya erişim yetkiniz yok.
+        </div>
+      )
+    );
   }
 
   return <>{children}</>;

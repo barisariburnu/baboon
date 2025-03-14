@@ -18,6 +18,8 @@ export const createTrainingService = async (
     trainingType: string;
     notes?: string;
     equipment?: string[];
+    weatherConditions?: string;
+    maxAttendees?: number;
   }
 ) => {
   // Takımın organizasyona ait olduğunu doğrula
@@ -51,7 +53,8 @@ export const createTrainingService = async (
     trainingType: body.trainingType,
     notes: body.notes,
     equipment: body.equipment,
-    createdBy: userId,
+    weatherConditions: body.weatherConditions,
+    maxAttendees: body.maxAttendees,
   });
 
   await training.save();
@@ -82,7 +85,6 @@ export const getTrainingsForTeamService = async (
   const trainings = await TrainingModel.find({ team: teamId })
     .skip(skip)
     .limit(pageSize)
-    .populate("createdBy", "_id name profilePicture")
     .sort({ startDate: -1 });
 
   const totalCount = await TrainingModel.countDocuments({ team: teamId });
@@ -111,7 +113,7 @@ export const getTrainingByIdService = async (
   const training = await TrainingModel.findOne({
     _id: trainingId,
     team: teamId,
-  }).populate("createdBy", "_id name profilePicture");
+  });
 
   if (!training) {
     throw new NotFoundException(
@@ -135,6 +137,8 @@ export const updateTrainingService = async (
     trainingType?: string;
     notes?: string;
     equipment?: string[];
+    weatherConditions?: string;
+    maxAttendees?: number;
   }
 ) => {
   // Takımın organizasyona ait olduğunu doğrula
@@ -186,6 +190,10 @@ export const updateTrainingService = async (
     training.trainingType = body.trainingType;
   if (body.notes !== undefined) training.notes = body.notes;
   if (body.equipment !== undefined) training.equipment = body.equipment;
+  if (body.weatherConditions !== undefined)
+    training.weatherConditions = body.weatherConditions;
+  if (body.maxAttendees !== undefined)
+    training.maxAttendees = body.maxAttendees;
 
   await training.save();
 
@@ -265,7 +273,6 @@ export const getUpcomingTrainingsForTeamService = async (
     startDate: { $gte: now },
   })
     .limit(limit)
-    .populate("createdBy", "_id name profilePicture")
     .sort({ startDate: 1 });
 
   return { trainings };

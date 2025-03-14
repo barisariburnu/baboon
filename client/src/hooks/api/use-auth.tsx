@@ -1,4 +1,4 @@
-import { getCurrentUserQueryFn } from "@/lib/api";
+import { getCurrentUserQueryFn } from "@/lib/auth.api";
 import { useQuery } from "@tanstack/react-query";
 
 const useAuth = () => {
