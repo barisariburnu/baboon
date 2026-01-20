@@ -1,0 +1,22 @@
+{
+  "name": "baboon",
+  "version": "1.0.0",
+  "description": "A comprehensive B2B team synchronization and project management platform.",
+  "scripts": {
+    "dev": "pnpm -r --parallel dev",
+    "build": "pnpm -r build",
+    "install-all": "pnpm install",
+    "lint": "pnpm -r lint"
+  },
+  "keywords": [
+    "b2b",
+    "team-sync",
+    "management",
+    "react",
+    "node",
+    "express",
+    "mongodb"
+  ],
+  "author": "Barış Arıburnu",
+  "license": "MIT"
+}
